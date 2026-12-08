@@ -30,7 +30,8 @@
   <a class="nav-cta" href="index.html#projects">Proyek ↗</a>
 </div></header>
 <main class="wrap">
-  <section class="hero" id="home">\n    <div class="keychain-wrap" aria-label="Gantungan kunci interaktif"><span class="keychain-anchor"></span><div class="keychain" id="draggableKeychain" role="slider" tabindex="0" aria-label="Gantungan kunci Rappsxyz. Seret ke kiri atau kanan untuk mengayunkannya." aria-valuemin="-55" aria-valuemax="55" aria-valuenow="0"><span class="keychain-rope"></span><span class="keychain-ring"></span><span class="keychain-link"></span><span class="keychain-tag"><strong>R.</strong><small>RAPPSXYZ</small></span></div><span class="keychain-hint">DRAG TO SWING</span></div>
+  <section class="hero" id="home">
+    <div class="keychain-wrap" aria-label="Gantungan kunci interaktif"><span class="keychain-anchor"></span><div class="keychain" id="draggableKeychain" role="slider" tabindex="0" aria-label="Gantungan kunci Rappsxyz. Seret ke kiri atau kanan untuk mengayunkannya." aria-valuemin="-55" aria-valuemax="55" aria-valuenow="0"><span class="keychain-rope"></span><span class="keychain-ring"></span><span class="keychain-link"></span><span class="keychain-tag"><strong>R.</strong><small>RAPPSXYZ</small></span></div><span class="keychain-hint">DRAG TO SWING</span></div>
     <div><span class="eyebrow"><i class="dot"></i> PERSONAL DIGITAL SPACE</span>
       <h1>Ideas into<br><span>something real.</span></h1>
       <p>Selamat datang di Rappsxyz.id — pusat informasi untuk mengenal karya, mengikuti pembaruan, dan terhubung dengan Rappsxyz.</p>
@@ -119,15 +120,46 @@
   render();
   const keychain=document.getElementById('draggableKeychain');
   if(keychain){
-    let startX=0,startAngle=0,lastX=0;
-    const setSwing=(angle)=>{const value=Math.max(-55,Math.min(55,angle));keychain.style.setProperty('--swing',value+'deg');keychain.setAttribute('aria-valuenow',String(Math.round(value)));};
-    keychain.addEventListener('pointerdown',event=>{startX=event.clientX;lastX=startX;startAngle=parseFloat(getComputedStyle(keychain).getPropertyValue('--swing'))||0;keychain.classList.add('dragging');keychain.setPointerCapture(event.pointerId);});
-    keychain.addEventListener('pointermove',event=>{if(!keychain.classList.contains('dragging'))return;lastX=event.clientX;setSwing(startAngle+(lastX-startX)*.9);});
-    const release=()=>{if(!keychain.classList.contains('dragging'))return;keychain.classList.remove('dragging');const angle=parseFloat(getComputedStyle(keychain).getPropertyValue('--swing'))||0;setSwing(angle*.18);};
-    keychain.addEventListener('pointerup',release);keychain.addEventListener('pointercancel',release);
-    keychain.addEventListener('keydown',event=>{if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();const current=parseFloat(getComputedStyle(keychain).getPropertyValue('--swing'))||0;setSwing(current+(event.key==='ArrowLeft'?-8:8));}if(event.key==='Home'){event.preventDefault();setSwing(0);}});
+    let dragging=false,startX=0,angle=0,pointerId=null;
+    const clamp=value=>Math.max(-55,Math.min(55,value));
+    const paint=value=>{angle=clamp(value);keychain.style.transform='rotate('+angle+'deg)';keychain.setAttribute('aria-valuenow',String(Math.round(angle)));};
+    keychain.addEventListener('pointerdown',event=>{
+      if(event.pointerType==='mouse'&&event.button!==0)return;
+      dragging=true;pointerId=event.pointerId;startX=event.clientX;
+      keychain.getAnimations().forEach(animation=>animation.cancel());
+      keychain.classList.add('dragging');
+      keychain.setPointerCapture(pointerId);
+    });
+    keychain.addEventListener('pointermove',event=>{
+      if(!dragging||event.pointerId!==pointerId)return;
+      paint(angle+(event.clientX-startX)*0.9);
+      startX=event.clientX;
+    });
+    const release=event=>{
+      if(!dragging||(event&&event.pointerId!==pointerId))return;
+      dragging=false;pointerId=null;keychain.classList.remove('dragging');
+      const from=angle;
+      keychain.animate([
+        {transform:'rotate('+from+'deg)'},
+        {transform:'rotate('+(-from*.48)+'deg)'},
+        {transform:'rotate('+(from*.2)+'deg)'},
+        {transform:'rotate('+(-from*.07)+'deg)'},
+        {transform:'rotate(0deg)'}
+      ],{duration:950,easing:'cubic-bezier(.2,.7,.25,1)'});
+      angle=0;keychain.setAttribute('aria-valuenow','0');
+    };
+    keychain.addEventListener('pointerup',release);
+    keychain.addEventListener('pointercancel',release);
+    keychain.addEventListener('lostpointercapture',()=>{if(dragging)release();});
+    keychain.addEventListener('keydown',event=>{
+      if(event.key==='ArrowLeft'||event.key==='ArrowRight'){
+        event.preventDefault();keychain.getAnimations().forEach(animation=>animation.cancel());
+        paint(angle+(event.key==='ArrowLeft'?-8:8));
+      }
+      if(event.key==='Home'){event.preventDefault();keychain.getAnimations().forEach(animation=>animation.cancel());paint(0);}
+    });
   }
-\n</script>
+</script>
 <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" onload="lucide.createIcons()"></script>
 </body>
 </html>
