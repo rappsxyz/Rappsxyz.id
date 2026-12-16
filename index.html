@@ -146,7 +146,8 @@ function word(n){let m={"Diagonal Split Text Animation":"SPLIT","Camera Fly-Thro
 function demo(k,n){
  const low=n.toLowerCase();
  let mode="float";
- if(/crash zoom|snap zoom|zoom transition|zoom through|zoom blur/.test(low))mode="zoom";
+ if(k==="transition")mode="transition";
+ else if(/crash zoom|snap zoom|zoom transition|zoom through|zoom blur/.test(low))mode="zoom";
  else if(/whip|pan/.test(low))mode="whip";
  else if(/dolly|push in|pull out|truck|pedestal|crane|tracking shot|follow shot|arc shot|camera fly|fly-through|orbit camera|360 orbit/.test(low))mode="pan";
  else if(/rotation|rotate|spin|roll|turntable|flip/.test(low))mode="rotate";
