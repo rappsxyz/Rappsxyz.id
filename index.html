@@ -116,6 +116,39 @@ body{background:#0c0b12;color:#f2effa}
 .profile-id strong{color:#d7c8ff}
 .profile-note{color:#a6a0b5}
 .profile-edit{background:#35245a;color:#d7c8ff}
+
+/* Dark mode contrast fix: contact names and all primary labels */
+.dark .chat-name,
+.dark .chat-head .chat-name,
+.dark .chat-top .person strong,
+.dark .call-meta strong,
+.dark .story,
+.dark .view-title,
+.dark .title,
+.dark .profile-main h2,
+.dark .modal h3,
+.dark .empty strong,
+.dark .section-label {
+  color:#f5f3ff !important;
+}
+.dark .chat-row,
+.dark .chat-row:hover,
+.dark .chat-row.selected {
+  color:#f5f3ff;
+}
+.dark .chat-row .chat-name { color:#f5f3ff !important; }
+.dark .chat-row .preview,
+.dark .chat-row .time { color:#aaa4b9 !important; }
+.dark .chat-top { background:#191722 !important; color:#f5f3ff; }
+.dark .chat-top .person small { color:#a78bfa !important; }
+.dark .nav { background:linear-gradient(135deg,#242130,#191722 55%,#211b30) !important; }
+.dark .nav button.active { color:#c4b5fd !important; }
+.dark .nav button.active .nav-icon { background:#35245a !important; }
+.dark .chat-screen { background:#111018 !important; }
+.dark .messages { background-color:#111018 !important; }
+.dark .composer { background:#191722 !important; }
+.dark .bubble.mine { background:#49356f !important; color:#fff !important; }
+
 </style>
 </head>
 <body class="dark">
