@@ -197,7 +197,7 @@ $('attach').onclick=()=>toast('Lampiran akan tersedia setelah backend dibuat');$
 const SUPABASE_URL='https://dfmnpxedcgkssjqruhml.supabase.co';
 const SUPABASE_KEY='sb_publishable_8yhQTx5SyOR0XxFYz0ueLw_Gy4Egu6j';
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-let currentUser=null,authMode='login',globalConversation=null,globalChannel=null,globalLoading=false;
+let currentUser=null,authMode='login',globalConversation=null,globalChannel=null,globalLoading=false,globalRefreshPending=false;
 function applyUser(profile){
  currentUser={id:profile.id,name:profile.display_name||profile.username,username:profile.username,avatar:profile.avatar_url||''};
  $('profileName').textContent=currentUser.name;
@@ -274,7 +274,8 @@ $('profileClose').onclick=()=>$('profilePanel').classList.remove('show');
 $('profilePanel').onclick=e=>{if(e.target===$('profilePanel'))$('profilePanel').classList.remove('show')};
 $('copyId').onclick=()=>{if(currentUser){navigator.clipboard?.writeText(currentUser.id).then(()=>toast('ID berhasil disalin')).catch(()=>toast('ID: '+currentUser.id))}};
 async function loadGlobalMessages(){
- if(!currentUser||globalLoading)return;
+ if(!currentUser)return;
+ if(globalLoading){globalRefreshPending=true;return}
  globalLoading=true;
  try{
   if(!globalConversation){
@@ -310,8 +311,8 @@ async function loadGlobalMessages(){
     .on('postgres_changes',{event:'INSERT',schema:'public',table:'messages',filter:'conversation_id=eq.'+globalConversation.id},()=>loadGlobalMessages())
     .subscribe();
   }
- }catch(err){$('globalMessages').innerHTML='<div class="empty"><strong>Gagal memuat Global Chat</strong>'+String(err.message||'Periksa koneksi dan izin database.')+'</div>';}
- finally{globalLoading=false}
+ }catch(err){const wrap=$('globalMessages');wrap.innerHTML='';const empty=document.createElement('div');empty.className='empty';const title=document.createElement('strong');title.textContent='Gagal memuat Global Chat';const detail=document.createElement('span');detail.textContent=String(err.message||'Periksa koneksi dan izin database.');empty.append(title,detail);wrap.append(empty);}
+ finally{globalLoading=false;if(globalRefreshPending){globalRefreshPending=false;loadGlobalMessages()}}
 }
 $('globalSendForm').onsubmit=async e=>{
  e.preventDefault();const content=$('globalInput').value.trim();if(!content)return;
