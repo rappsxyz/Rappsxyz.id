@@ -468,6 +468,7 @@ $('globalInfo').onclick=()=>toast('Global Chat adalah ruang obrolan bersama semu
 
 
 async function getPushPublicKey(){const {data,error}=await supabaseClient.functions.invoke('send-web-push',{body:{action:'public-key'}});if(error)throw error;if(!data?.publicKey)throw new Error('Kunci notifikasi gagal dimuat.');return data.publicKey}
+let pushRegistered=false;
 function pushStatus(message){const el=$('notificationStatus');if(el)el.textContent=message}
 function urlBase64ToUint8Array(value){
  const padding='='.repeat((4-value.length%4)%4);
@@ -481,7 +482,7 @@ function refreshPushUI(){
  if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window)){
   button.disabled=true;button.textContent='Notifikasi Tidak Didukung';pushStatus('Browser ini belum mendukung Web Push. Coba Chrome atau browser yang mendukung.');return;
  }
- if(Notification.permission==='granted'){button.textContent='Aktifkan / Perbarui Notifikasi';pushStatus('Izin notifikasi sudah diberikan. Tekan tombol untuk mendaftarkan perangkat ini.')}
+ if(Notification.permission==='granted'&&pushRegistered){button.textContent='Notifikasi Aktif';pushStatus('Perangkat ini sudah terdaftar untuk menerima pesan baru.')}\n else if(Notification.permission==='granted'){button.textContent='Aktifkan / Perbarui Notifikasi';pushStatus('Izin notifikasi sudah diberikan. Tekan tombol untuk mendaftarkan perangkat ini.')}
  else if(Notification.permission==='denied'){button.textContent='Izin Notifikasi Diblokir';pushStatus('Izin diblokir. Ubah izin notifikasi situs RAPPSXYZ Chat melalui pengaturan browser.')}
  else{button.textContent='Aktifkan Notifikasi';pushStatus('Izinkan notifikasi agar pesan baru tetap masuk saat web ditutup.')}
 }
