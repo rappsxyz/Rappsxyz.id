@@ -154,6 +154,19 @@ body{background:#0c0b12;color:#f2effa}
 <style>
 .auth-switch-line{display:flex;justify-content:center;gap:5px;align-items:center;margin-top:16px;color:#9aa69f;font-size:11px}.auth-switch-line button{background:none;color:#a78bfa;font-weight:850;padding:3px}.login-card .field-label{margin-top:12px}.login-card .login-input{margin-bottom:2px}.login-card [hidden]{display:none!important}.login-submit:disabled{opacity:.65;cursor:wait}.global-messages{height:calc(100% - 142px);min-height:200px;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px}.global-composer{border-top:1px solid var(--line)}.global-bubble{align-self:flex-start;max-width:88%;min-width:130px;padding:10px 12px;border-radius:15px;background:#242130;color:var(--text);box-shadow:0 4px 14px #0002}.global-bubble.mine{align-self:flex-end;background:#35245a}.global-meta{display:flex;gap:14px;align-items:center;justify-content:space-between;font-size:10px;color:#c4b5fd}.global-meta time{color:#a6a0b5;font-size:9px}.global-bubble p{font-size:13px;line-height:1.5;margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}.global-composer input{background:#242130;color:var(--text)}.global-composer .send{flex-shrink:0}
 </style>
+
+<style>
+.view#globalView.active{display:flex;flex-direction:column;overflow:hidden;min-height:0}
+#globalView .global-messages{flex:1;height:auto;min-height:0;overflow:auto}
+#globalView .global-composer{flex-shrink:0;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+.user-search-results{display:flex;flex-direction:column;gap:7px;margin-top:12px;max-height:250px;overflow:auto}
+.user-result{width:100%;display:flex;align-items:center;gap:11px;padding:10px;border:1px solid var(--line);border-radius:13px;background:#242130;color:var(--text);text-align:left}
+.user-result .avatar{width:40px;height:40px;font-size:13px}
+.user-result strong{display:block;font-size:13px}
+.user-result small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.user-search-empty{padding:14px;text-align:center;color:var(--muted);font-size:12px}
+.dark .user-result{background:#242130}
+</style>
 </head>
 <body class="dark">
 <div class="app" id="app">
@@ -163,7 +176,7 @@ body{background:#0c0b12;color:#f2effa}
 <div class="filters"><button class="chip active" data-filter="all">Semua</button><button class="chip" data-filter="unread">Belum dibaca</button></div>
 <div class="section-label">Pesan terbaru</div><div id="chatList"></div>
 </main>
-<main class="content view" id="globalView"><div class="view-header"><div class="view-title">Global Chat <span style="color:#17a879;font-size:11px">● LIVE</span></div><button class="icon-btn" id="globalInfo"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg></button></div><div class="empty"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg><strong>Global Chat</strong>Tempat ngobrol bersama semua pengguna.<br>Fitur ini akan dihubungkan ke backend nanti.</div></main>
+<main class="content view" id="globalView"><div class="view-header"><div class="view-title">Global Chat <span style="color:#a78bfa;font-size:11px">● LIVE</span></div><button class="icon-btn" id="globalInfo" aria-label="Info Global Chat"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg></button></div><div class="global-messages" id="globalMessages"><div class="empty"><strong>Memuat Global Chat...</strong></div></div><form class="composer global-composer" id="globalSendForm"><input id="globalInput" maxlength="5000" placeholder="Kirim pesan ke semua pengguna..." autocomplete="off"><button class="send" type="submit" aria-label="Kirim pesan"><svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></button></form></main>
 <main class="content view" id="storyView"><div class="view-header"><div class="view-title">Story</div><button class="icon-btn" id="addStory"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div><div class="story-list"><div class="story"><div class="story-ring"><div class="avatar" style="--av:#dce8e4;color:#188765">+</div></div>Cerita saya</div><div class="story"><div class="story-ring"><div class="avatar" style="--av:#db4b79">RS</div></div>Rina</div><div class="story"><div class="story-ring"><div class="avatar" style="--av:#4779db">DP</div></div>Dimas</div><div class="story"><div class="story-ring"><div class="avatar" style="--av:#ed941b">NK</div></div>Nadia</div></div><div class="empty"><strong>Bagikan momen</strong>Story akan muncul di sini saat pengguna mulai berbagi.</div></main>
 <main class="content view" id="callsView"><div class="view-header"><div class="view-title">Panggilan</div><button class="icon-btn" id="callInfo"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 11.2 19a19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.5 2.8a2 2 0 0 1-.6 1.9L7.7 9.7a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 1.9-.6l2.8.5a2 2 0 0 1 1.7 2.6Z"/></svg></button></div><div class="call-row"><div class="avatar" style="--av:#d83d72">RS</div><div class="call-meta"><strong>Rina Saputri</strong><small>↗ Panggilan suara · Kemarin</small></div><button class="icon-btn call-action"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 11.2 19a19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7"/></svg></button></div><div class="empty"><strong>Riwayat panggilan</strong>Panggilan suara dan video akan tercatat di sini.</div></main>
 <nav class="nav">
@@ -173,7 +186,7 @@ body{background:#0c0b12;color:#f2effa}
 <button data-view="callsView" data-title="Panggilan"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 11.2 19a19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.5 2.8a2 2 0 0 1-.6 1.9L7.7 9.7"/></svg></span>Panggilan</button>
 </nav>
 <section class="chat-screen" id="chatScreen"><header class="chat-top"><button class="icon-btn" id="closeChat"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><div class="avatar" id="activeAvatar">RS</div><div class="person"><strong id="activeName">Rina Saputri</strong><small>online</small></div><button class="icon-btn" id="voiceCall"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 11.2 19a19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7"/></svg></button><button class="icon-btn" id="moreChat"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button></header><div class="messages" id="messages"><div class="day-pill">Hari ini</div></div><form class="composer" id="sendForm"><button type="button" class="icon-btn" id="attach"><svg viewBox="0 0 24 24"><path d="m21.4 11.1-8.9 9a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg></button><input id="messageInput" placeholder="Ketik pesan..." autocomplete="off"><button class="send" type="submit"><svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></button></form></section>
-<div class="login-screen" id="loginScreen"><div class="login-glow"></div><div class="login-brand"><div class="brand-mark">C</div><div><b>CHAT<span>.</span></b><small>YOUR SPACE, YOUR PEOPLE</small></div></div><form class="login-card" id="authForm"><div class="login-kicker" id="authKicker">LOGIN AKUN</div><h1 id="authHeading">Selamat<br><em>datang kembali.</em></h1><p class="login-desc" id="authDescription">Masuk dengan username dan password akunmu.</p><label class="field-label" for="usernameInput">USERNAME</label><input class="login-input" id="usernameInput" maxlength="24" placeholder="contoh: rappsxyz" autocomplete="username" autocapitalize="none" spellcheck="false" required><label class="field-label auth-password-label" for="passwordInput">PASSWORD</label><input class="login-input" id="passwordInput" type="password" minlength="8" maxlength="72" placeholder="Masukkan password" autocomplete="current-password" required><div id="confirmWrap" hidden><label class="field-label" for="confirmPasswordInput">KONFIRMASI PASSWORD</label><input class="login-input" id="confirmPasswordInput" type="password" minlength="8" maxlength="72" placeholder="Ulangi password" autocomplete="new-password"></div><div class="login-hint" id="authHint">Username 3–24 karakter. Password minimal 8 karakter.</div><button class="login-submit" id="authSubmit" type="submit">Masuk ke Chat <span>→</span></button><div class="auth-switch-line"><span id="authSwitchText">Belum punya akun?</span> <button type="button" id="authSwitch">Daftar sekarang</button></div><div class="login-foot">Akun disimpan dengan aman melalui Supabase Auth.</div></form><div class="login-bottom">RAPPSXYZ · CHAT EXPERIENCE</div></div><div class="profile-back" id="profilePanel"><div class="profile-sheet"><button class="profile-close" id="profileClose">×</button><div class="profile-cover"></div><div class="profile-main"><div class="profile-avatar" id="profileAvatar">R</div><h2 id="profileName">Nama Pengguna</h2><div class="profile-id">ID PENGGUNA <strong id="profileId">10000001</strong><button id="copyId" title="Salin ID">⧉</button></div><div class="profile-note">Identitas unik di RAPPSXYZ Chat</div><button class="profile-edit" id="logoutBtn">Keluar dari akun</button></div></div></div><div class="modal-back" id="modal"><div class="modal"><h3>Mulai chat baru</h3><input id="newName" placeholder="Nama kontak"><button class="primary" id="createContact">Buat percakapan</button></div></div><div class="toast" id="toast"></div>
+<div class="login-screen" id="loginScreen"><div class="login-glow"></div><div class="login-brand"><div class="brand-mark">C</div><div><b>CHAT<span>.</span></b><small>YOUR SPACE, YOUR PEOPLE</small></div></div><form class="login-card" id="authForm"><div class="login-kicker" id="authKicker">LOGIN AKUN</div><h1 id="authHeading">Selamat<br><em>datang kembali.</em></h1><p class="login-desc" id="authDescription">Masuk dengan username dan password akunmu.</p><label class="field-label" for="usernameInput">USERNAME</label><input class="login-input" id="usernameInput" maxlength="24" placeholder="contoh: rappsxyz" autocomplete="username" autocapitalize="none" spellcheck="false" required><label class="field-label auth-password-label" for="passwordInput">PASSWORD</label><input class="login-input" id="passwordInput" type="password" minlength="8" maxlength="72" placeholder="Masukkan password" autocomplete="current-password" required><div id="confirmWrap" hidden><label class="field-label" for="confirmPasswordInput">KONFIRMASI PASSWORD</label><input class="login-input" id="confirmPasswordInput" type="password" minlength="8" maxlength="72" placeholder="Ulangi password" autocomplete="new-password"></div><div class="login-hint" id="authHint">Username 3–24 karakter. Password minimal 8 karakter.</div><button class="login-submit" id="authSubmit" type="submit">Masuk ke Chat <span>→</span></button><div class="auth-switch-line"><span id="authSwitchText">Belum punya akun?</span> <button type="button" id="authSwitch">Daftar sekarang</button></div><div class="login-foot">Akun disimpan dengan aman melalui Supabase Auth.</div></form><div class="login-bottom">RAPPSXYZ · CHAT EXPERIENCE</div></div><div class="profile-back" id="profilePanel"><div class="profile-sheet"><button class="profile-close" id="profileClose">×</button><div class="profile-cover"></div><div class="profile-main"><div class="profile-avatar" id="profileAvatar">R</div><h2 id="profileName">Nama Pengguna</h2><div class="profile-id">ID PENGGUNA <strong id="profileId">10000001</strong><button id="copyId" title="Salin ID">⧉</button></div><div class="profile-note">Identitas unik di RAPPSXYZ Chat</div><button class="profile-edit" id="logoutBtn">Keluar dari akun</button></div></div></div><div class="modal-back" id="modal"><div class="modal"><h3>Mulai chat baru</h3><p style="margin:-6px 0 14px;color:var(--muted);font-size:12px">Cari pengguna berdasarkan username RAPPSXYZ.</p><input id="newName" placeholder="Cari username, contoh: rappsxyz" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="24"><button class="primary" id="createContact">Cari pengguna</button><div id="userSearchResults" class="user-search-results"></div></div></div><div class="toast" id="toast"></div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js"></script>
 <script>
@@ -329,6 +342,119 @@ $('globalSendForm').onsubmit=async e=>{
  $('globalInput').value='';await loadGlobalMessages();
 };
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.view==='globalView')loadGlobalMessages()}));
+
+/* Live private chat + database-backed chat list */
+let directChats=[],activeConversationId=null,activePeer=null,privateChannel=null,directChatsLoading=false;
+function timeLabel(value){return value?new Date(value).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}):''}
+function initialsFor(name){return String(name||'U').trim().split(/\\s+/).slice(0,2).map(part=>part[0]||'').join('').toUpperCase()||'U'}
+function render(){
+ const wrap=$('chatList');if(!wrap)return;wrap.replaceChildren();
+ const query=($('search')?.value||'').trim().toLowerCase();
+ if(!query||'global chat'.includes(query)){
+  const row=document.createElement('button');row.className='chat-row';row.type='button';
+  const av=document.createElement('div');av.className='avatar';av.style.setProperty('--av','#8b5cf6');av.innerHTML='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0-18"/></svg>';
+  const info=document.createElement('div');info.className='chat-info';
+  const head=document.createElement('div');head.className='chat-head';
+  const name=document.createElement('span');name.className='chat-name';name.textContent='Global Chat ';
+  const live=document.createElement('span');live.textContent='LIVE';live.style.cssText='font-size:10px;color:#c4b5fd;background:#35245a;padding:3px 6px;border-radius:5px';name.append(live);
+  const tm=document.createElement('span');tm.className='time';tm.textContent='Umum';
+  head.append(name,tm);const preview=document.createElement('div');preview.className='preview';preview.textContent='Obrolan bersama semua pengguna';
+  info.append(head,preview);row.append(av,info);row.onclick=()=>document.querySelector('[data-view="globalView"]').click();wrap.append(row);
+ }
+ directChats.filter(chat=>('all'===filter||chat.unread>0)&&((chat.name+' '+chat.username).toLowerCase().includes(query))).forEach(chat=>{
+  const row=document.createElement('button');row.className='chat-row';row.type='button';
+  const av=document.createElement('div');av.className='avatar';av.textContent=initialsFor(chat.name);av.style.setProperty('--av','#8b5cf6');
+  const info=document.createElement('div');info.className='chat-info';
+  const head=document.createElement('div');head.className='chat-head';
+  const name=document.createElement('span');name.className='chat-name';name.textContent=chat.name;
+  const tm=document.createElement('span');tm.className='time';tm.textContent=timeLabel(chat.last_at)||'Baru';
+  head.append(name,tm);const preview=document.createElement('div');preview.className='preview';preview.textContent=chat.last_message||(chat.username?'@'+chat.username:'Mulai percakapan');
+  info.append(head,preview);row.append(av,info);row.onclick=()=>openDirectChat(chat);wrap.append(row);
+ });
+ if(!wrap.children.length){const empty=document.createElement('div');empty.className='empty';const strong=document.createElement('strong');strong.textContent='Belum ada percakapan';empty.append(strong,document.createTextNode('Cari username untuk memulai private chat.'));wrap.append(empty)}
+}
+async function loadDirectChats(){
+ if(!currentUser||directChatsLoading)return;directChatsLoading=true;
+ try{
+  const {data:conversations,error}=await supabaseClient.from('conversations').select('id,created_at,created_by,participant_id').eq('type','direct').or('created_by.eq.'+currentUser.id+',participant_id.eq.'+currentUser.id).order('created_at',{ascending:false});
+  if(error)throw error;
+  const list=conversations||[],ids=list.map(item=>item.id);
+  const peerIds=list.map(item=>item.created_by===currentUser.id?item.participant_id:item.created_by).filter(Boolean);
+  let profileMap={},latestMap={};
+  if(peerIds.length){const {data,error:profileError}=await supabaseClient.from('profiles').select('id,username,display_name,avatar_url').in('id',[...new Set(peerIds)]);if(profileError)throw profileError;(data||[]).forEach(profile=>profileMap[profile.id]=profile)}
+  if(ids.length){const {data,error:messageError}=await supabaseClient.from('messages').select('conversation_id,content,created_at,sender_id').in('conversation_id',ids).order('created_at',{ascending:false}).limit(150);if(messageError)throw messageError;(data||[]).forEach(message=>{if(!latestMap[message.conversation_id])latestMap[message.conversation_id]=message})}
+  directChats=list.map(item=>{const peerId=item.created_by===currentUser.id?item.participant_id:item.created_by;const peer=profileMap[peerId]||{};const last=latestMap[item.id];return{id:item.id,peer_id:peerId,name:peer.display_name||peer.username||'Pengguna',username:peer.username||'',last_message:last?(last.sender_id===currentUser.id?'Kamu: ':'')+last.content:'Mulai percakapan',last_at:last?.created_at||item.created_at}});
+  render();
+ }catch(error){toast('Gagal memuat daftar private chat: '+(error.message||'Periksa koneksi.'))}
+ finally{directChatsLoading=false}
+}
+async function openDirectChat(chat){
+ if(privateChannel){await supabaseClient.removeChannel(privateChannel);privateChannel=null}
+ activeConversationId=chat.id;activePeer=chat;
+ $('activeName').textContent=chat.name;
+ $('activeAvatar').textContent=initialsFor(chat.name);
+ $('activeAvatar').style.background='#35245a';
+ const sub=$('chatScreen').querySelector('.person small');if(sub)sub.textContent=chat.username?'@'+chat.username:'Private Chat';
+ $('messages').replaceChildren();$('chatScreen').classList.add('open');
+ await loadPrivateMessages();
+ privateChannel=supabaseClient.channel('private-chat-'+chat.id)
+  .on('postgres_changes',{event:'INSERT',schema:'public',table:'messages',filter:'conversation_id=eq.'+chat.id},payload=>{
+   if(payload.new?.sender_id!==currentUser?.id)loadPrivateMessages();
+  }).subscribe();
+}
+async function loadPrivateMessages(){
+ if(!activeConversationId||!currentUser)return;
+ const wrap=$('messages');
+ try{
+  const {data:rows,error}=await supabaseClient.from('messages').select('id,content,sender_id,created_at').eq('conversation_id',activeConversationId).order('created_at',{ascending:true}).limit(200);
+  if(error)throw error;wrap.replaceChildren();
+  if(!rows?.length){const empty=document.createElement('div');empty.className='day-pill';empty.textContent='Mulai percakapan dengan '+(activePeer?.name||'pengguna ini');wrap.append(empty);return}
+  rows.forEach(row=>{const bubble=document.createElement('article');bubble.className='bubble'+(row.sender_id===currentUser.id?' mine':'');const body=document.createElement('span');body.textContent=row.content;const tm=document.createElement('time');tm.textContent=timeLabel(row.created_at);bubble.append(body,tm);wrap.append(bubble)});
+  wrap.scrollTop=wrap.scrollHeight;
+ }catch(error){toast('Pesan gagal dimuat: '+(error.message||'Coba lagi.'))}
+}
+$('sendForm').onsubmit=async e=>{
+ e.preventDefault();const content=$('messageInput').value.trim();if(!content)return;
+ if(!currentUser||!activeConversationId){toast('Pilih private chat terlebih dahulu.');return}
+ const button=$('sendForm').querySelector('button[type="submit"]');button.disabled=true;
+ const {error}=await supabaseClient.from('messages').insert({conversation_id:activeConversationId,sender_id:currentUser.id,content});
+ button.disabled=false;if(error){toast('Pesan gagal dikirim: '+error.message);return}
+ $('messageInput').value='';await loadPrivateMessages();loadDirectChats();
+};
+$('closeChat').onclick=async()=>{$('chatScreen').classList.remove('open');if(privateChannel){await supabaseClient.removeChannel(privateChannel);privateChannel=null}activeConversationId=null;activePeer=null};
+async function searchUsers(){
+ const username=$('newName').value.trim().toLowerCase(),results=$('userSearchResults');results.replaceChildren();
+ if(!/^[a-z0-9_]{3,24}$/.test(username)){const msg=document.createElement('div');msg.className='user-search-empty';msg.textContent='Masukkan username 3–24 karakter.';results.append(msg);return}
+ if(!currentUser){toast('Login dulu untuk mencari pengguna.');return}
+ const button=$('createContact');button.disabled=true;button.textContent='Mencari...';
+ try{
+  const {data,error}=await supabaseClient.from('profiles').select('id,username,display_name,avatar_url').ilike('username',username).neq('id',currentUser.id).limit(10);
+  if(error)throw error;
+  if(!data?.length){const msg=document.createElement('div');msg.className='user-search-empty';msg.textContent='Username tidak ditemukan.';results.append(msg)}
+  (data||[]).forEach(profile=>{const row=document.createElement('button');row.type='button';row.className='user-result';const av=document.createElement('div');av.className='avatar';av.textContent=initialsFor(profile.display_name||profile.username);av.style.setProperty('--av','#8b5cf6');const info=document.createElement('div');const strong=document.createElement('strong');strong.textContent=profile.display_name||profile.username;const small=document.createElement('small');small.textContent='@'+profile.username;info.append(strong,small);row.append(av,info);row.onclick=()=>startDirectChat(profile);results.append(row)});
+ }catch(error){const msg=document.createElement('div');msg.className='user-search-empty';msg.textContent='Pencarian gagal: '+(error.message||'Coba lagi.');results.append(msg)}
+ finally{button.disabled=false;button.textContent='Cari pengguna'}
+}
+async function startDirectChat(profile){
+ if(!currentUser)return;
+ const results=$('userSearchResults');const buttons=results.querySelectorAll('button');buttons.forEach(button=>button.disabled=true);
+ try{
+  const {data:conversationId,error}=await supabaseClient.rpc('create_direct_conversation',{p_target_user:profile.id});
+  if(error)throw error;
+  const peer={id:conversationId,peer_id:profile.id,name:profile.display_name||profile.username,username:profile.username,last_message:'Mulai percakapan',last_at:new Date().toISOString()};
+  $('modal').classList.remove('show');$('newName').value='';results.replaceChildren();
+  await loadDirectChats();
+  const existing=directChats.find(item=>item.id===conversationId);
+  await openDirectChat(existing||peer);
+ }catch(error){toast('Private chat gagal dibuat: '+(error.message||'Coba lagi.'));buttons.forEach(button=>button.disabled=false)}
+}
+$('createContact').onclick=searchUsers;
+$('newName').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();searchUsers()}};
+const originalApplyUser=applyUser;
+applyUser=function(profile){originalApplyUser(profile);loadDirectChats()};
+$('newChat').onclick=()=>{$('newName').value='';$('userSearchResults').replaceChildren();$('modal').classList.add('show');setTimeout(()=>$('newName').focus(),80)};
+$('globalInfo').onclick=()=>toast('Global Chat adalah ruang obrolan bersama semua pengguna yang login.');
+
 initAuth();
 
 render();
