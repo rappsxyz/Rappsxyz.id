@@ -167,6 +167,7 @@ body{background:#0c0b12;color:#f2effa}
 .user-search-empty{padding:14px;text-align:center;color:var(--muted);font-size:12px}
 .dark .user-result{background:#242130}
 </style>
+<style id="unread-styles">.chat-row.has-unread .chat-name,.chat-row.has-unread .preview{font-weight:800;color:var(--text)}.chat-row .unread-badge{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#8b5cf6;color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center;flex-shrink:0;box-shadow:0 3px 10px #8b5cf644}.chat-row.has-unread .avatar{box-shadow:0 0 0 2px #8b5cf6}.dark .chat-row.has-unread .preview{color:#d7c8ff}</style>
 </head>
 <body class="dark">
 <div class="app" id="app">
@@ -344,7 +345,7 @@ $('globalSendForm').onsubmit=async e=>{
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.view==='globalView')loadGlobalMessages()}));
 
 /* Live private chat + database-backed chat list */
-let directChats=[],activeConversationId=null,activePeer=null,privateChannel=null,directChatsLoading=false;
+let directChats=[],activeConversationId=null,activePeer=null,privateChannel=null,directChatsLoading=false,inboxChannel=null;
 function timeLabel(value){return value?new Date(value).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}):''}
 function initialsFor(name){return String(name||'U').trim().split(/\s+/).slice(0,2).map(part=>part[0]||'').join('').toUpperCase()||'U'}
 function render(){
@@ -362,14 +363,14 @@ function render(){
   info.append(head,preview);row.append(av,info);row.onclick=()=>document.querySelector('[data-view="globalView"]').click();wrap.append(row);
  }
  directChats.filter(chat=>('all'===filter||chat.unread>0)&&((chat.name+' '+chat.username).toLowerCase().includes(query))).forEach(chat=>{
-  const row=document.createElement('button');row.className='chat-row';row.type='button';
+  const row=document.createElement('button');row.className='chat-row'+(chat.unread>0?' has-unread':'');row.type='button';
   const av=document.createElement('div');av.className='avatar';av.textContent=initialsFor(chat.name);av.style.setProperty('--av','#8b5cf6');
   const info=document.createElement('div');info.className='chat-info';
   const head=document.createElement('div');head.className='chat-head';
   const name=document.createElement('span');name.className='chat-name';name.textContent=chat.name;
   const tm=document.createElement('span');tm.className='time';tm.textContent=timeLabel(chat.last_at)||'Baru';
   head.append(name,tm);const preview=document.createElement('div');preview.className='preview';preview.textContent=chat.last_message||(chat.username?'@'+chat.username:'Mulai percakapan');
-  info.append(head,preview);row.append(av,info);row.onclick=()=>openDirectChat(chat);wrap.append(row);
+  info.append(head,preview);row.append(av,info);if(chat.unread>0){const badge=document.createElement('span');badge.className='unread-badge';badge.textContent=chat.unread>99?'99+':String(chat.unread);badge.setAttribute('aria-label',chat.unread+' pesan belum dibaca');row.append(badge)}row.onclick=()=>openDirectChat(chat);wrap.append(row);
  });
  if(!wrap.children.length){const empty=document.createElement('div');empty.className='empty';const strong=document.createElement('strong');strong.textContent='Belum ada percakapan';empty.append(strong,document.createTextNode('Cari username untuk memulai private chat.'));wrap.append(empty)}
 }
@@ -380,10 +381,12 @@ async function loadDirectChats(){
   if(error)throw error;
   const list=conversations||[],ids=list.map(item=>item.id);
   const peerIds=list.map(item=>item.created_by===currentUser.id?item.participant_id:item.created_by).filter(Boolean);
-  let profileMap={},latestMap={};
+  let profileMap={},latestMap={},readMap={},unreadMap={};
+  if(ids.length){const {data:members,error:memberError}=await supabaseClient.from('conversation_members').select('conversation_id,last_read_at').eq('user_id',currentUser.id).in('conversation_id',ids);if(memberError)throw memberError;(members||[]).forEach(member=>readMap[member.conversation_id]=member.last_read_at)}
   if(peerIds.length){const {data,error:profileError}=await supabaseClient.from('profiles').select('id,username,display_name,avatar_url').in('id',[...new Set(peerIds)]);if(profileError)throw profileError;(data||[]).forEach(profile=>profileMap[profile.id]=profile)}
   if(ids.length){const {data,error:messageError}=await supabaseClient.from('messages').select('conversation_id,content,created_at,sender_id').in('conversation_id',ids).order('created_at',{ascending:false}).limit(150);if(messageError)throw messageError;(data||[]).forEach(message=>{if(!latestMap[message.conversation_id])latestMap[message.conversation_id]=message})}
-  directChats=list.map(item=>{const peerId=item.created_by===currentUser.id?item.participant_id:item.created_by;const peer=profileMap[peerId]||{};const last=latestMap[item.id];return{id:item.id,peer_id:peerId,name:peer.display_name||peer.username||'Pengguna',username:peer.username||'',last_message:last?(last.sender_id===currentUser.id?'Kamu: ':'')+last.content:'Mulai percakapan',last_at:last?.created_at||item.created_at}});
+  await Promise.all(list.map(async item=>{const readAt=readMap[item.id]||item.created_at;const {count,error:countError}=await supabaseClient.from('messages').select('id',{count:'exact',head:true}).eq('conversation_id',item.id).neq('sender_id',currentUser.id).gt('created_at',readAt);if(countError)throw countError;unreadMap[item.id]=count||0}));
+  directChats=list.map(item=>{const peerId=item.created_by===currentUser.id?item.participant_id:item.created_by;const peer=profileMap[peerId]||{};const last=latestMap[item.id];return{id:item.id,peer_id:peerId,name:peer.display_name||peer.username||'Pengguna',username:peer.username||'',last_message:last?(last.sender_id===currentUser.id?'Kamu: ':'')+last.content:'Mulai percakapan',last_at:last?.created_at||item.created_at,unread:unreadMap[item.id]||0}});
   render();
  }catch(error){toast('Gagal memuat daftar private chat: '+(error.message||'Periksa koneksi.'))}
  finally{directChatsLoading=false}
@@ -397,10 +400,17 @@ async function openDirectChat(chat){
  const sub=$('chatScreen').querySelector('.person small');if(sub)sub.textContent=chat.username?'@'+chat.username:'Private Chat';
  $('messages').replaceChildren();$('chatScreen').classList.add('open');
  await loadPrivateMessages();
+ await markConversationRead(chat.id);
  privateChannel=supabaseClient.channel('private-chat-'+chat.id)
   .on('postgres_changes',{event:'INSERT',schema:'public',table:'messages',filter:'conversation_id=eq.'+chat.id},payload=>{
-   if(payload.new?.sender_id!==currentUser?.id)loadPrivateMessages();
+   if(payload.new?.sender_id!==currentUser?.id){loadPrivateMessages().then(()=>markConversationRead(chat.id));}
   }).subscribe();
+}
+async function markConversationRead(conversationId){
+ if(!currentUser||!conversationId)return;const readAt=new Date().toISOString();
+ const {error}=await supabaseClient.from('conversation_members').update({last_read_at:readAt}).eq('conversation_id',conversationId).eq('user_id',currentUser.id);
+ if(error){console.warn('Gagal memperbarui status baca:',error.message);return}
+ const item=directChats.find(chat=>chat.id===conversationId);if(item)item.unread=0;render();
 }
 async function loadPrivateMessages(){
  if(!activeConversationId||!currentUser)return;
@@ -451,7 +461,7 @@ async function startDirectChat(profile){
 $('createContact').onclick=searchUsers;
 $('newName').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();searchUsers()}};
 const originalApplyUser=applyUser;
-applyUser=function(profile){originalApplyUser(profile);loadDirectChats()};
+applyUser=function(profile){originalApplyUser(profile);loadDirectChats();if(inboxChannel)supabaseClient.removeChannel(inboxChannel);inboxChannel=supabaseClient.channel('inbox-unread-'+profile.id).on('postgres_changes',{event:'INSERT',schema:'public',table:'messages'},payload=>{if(payload.new?.sender_id!==profile.id&&payload.new?.conversation_id!==activeConversationId)loadDirectChats()}).subscribe()};
 $('newChat').onclick=()=>{$('newName').value='';$('userSearchResults').replaceChildren();$('modal').classList.add('show');setTimeout(()=>$('newName').focus(),80)};
 $('globalInfo').onclick=()=>toast('Global Chat adalah ruang obrolan bersama semua pengguna yang login.');
 
