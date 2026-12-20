@@ -467,7 +467,7 @@ $('newChat').onclick=()=>{$('newName').value='';$('userSearchResults').replaceCh
 $('globalInfo').onclick=()=>toast('Global Chat adalah ruang obrolan bersama semua pengguna yang login.');
 
 
-const PUSH_PUBLIC_KEY='BHMIS1G3_Qw7bY16kLUkOiHykgT_eFx6ORh2YlYYYSFZKFmy23FRQ-s2XKLOBgeAS5EXpGugk1oU_yprSAVlQf4';
+async function getPushPublicKey(){const {data,error}=await supabaseClient.functions.invoke('send-web-push',{body:{action:'public-key'}});if(error)throw error;if(!data?.publicKey)throw new Error('Kunci notifikasi gagal dimuat.');return data.publicKey}
 function pushStatus(message){const el=$('notificationStatus');if(el)el.textContent=message}
 function urlBase64ToUint8Array(value){
  const padding='='.repeat((4-value.length%4)%4);
@@ -496,7 +496,7 @@ $('enableNotificationsBtn').onclick=async()=>{
   const registration=await navigator.serviceWorker.register('/sw.js',{scope:'/'});
   await navigator.serviceWorker.ready;
   let subscription=await registration.pushManager.getSubscription();
-  if(!subscription)subscription=await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:urlBase64ToUint8Array(PUSH_PUBLIC_KEY)});
+  if(!subscription){const publicKey=await getPushPublicKey();subscription=await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:urlBase64ToUint8Array(publicKey)})}
   const {error}=await supabaseClient.from('push_subscriptions').upsert({
    user_id:currentUser.id,
    endpoint:subscription.endpoint,
