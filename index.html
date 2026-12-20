@@ -150,7 +150,7 @@ body{background:#0c0b12;color:#f2effa}
 .dark .bubble.mine { background:#49356f !important; color:#fff !important; }
 
 </style>
-</head>
+\n<style>\n.auth-switch-line{display:flex;justify-content:center;gap:5px;align-items:center;margin-top:16px;color:#9aa69f;font-size:11px}.auth-switch-line button{background:none;color:#a78bfa;font-weight:850;padding:3px}.login-card .field-label{margin-top:12px}.login-card .login-input{margin-bottom:2px}.login-card [hidden]{display:none!important}.login-submit:disabled{opacity:.65;cursor:wait}.global-messages{height:calc(100% - 142px);min-height:200px;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px}.global-composer{border-top:1px solid var(--line)}.global-bubble{align-self:flex-start;max-width:88%;min-width:130px;padding:10px 12px;border-radius:15px;background:#242130;color:var(--text);box-shadow:0 4px 14px #0002}.global-bubble.mine{align-self:flex-end;background:#35245a}.global-meta{display:flex;gap:14px;align-items:center;justify-content:space-between;font-size:10px;color:#c4b5fd}.global-meta time{color:#a6a0b5;font-size:9px}.global-bubble p{font-size:13px;line-height:1.5;margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}.global-composer input{background:#242130;color:var(--text)}.global-composer .send{flex-shrink:0}\n</style>\n</head>
 <body class="dark">
 <div class="app" id="app">
 <header class="top"><div class="title" id="pageTitle">Chat</div><div class="top-actions" id="topActions"><button class="icon-btn" id="newChat" aria-label="Chat baru"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/><path d="M20 12a8 8 0 0 1-8 8H4l1.8-3A8 8 0 1 1 20 12Z"/></svg></button><button class="icon-btn" id="profileOpen" aria-label="Profil"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></button><button class="icon-btn" id="themeToggle" aria-label="Ganti tema"><svg viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5 8.5 8.5 0 1 0 20.5 14.5Z"/></svg></button></div></header>
@@ -169,7 +169,7 @@ body{background:#0c0b12;color:#f2effa}
 <button data-view="callsView" data-title="Panggilan"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 11.2 19a19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.5 2.8a2 2 0 0 1-.6 1.9L7.7 9.7"/></svg></span>Panggilan</button>
 </nav>
 <section class="chat-screen" id="chatScreen"><header class="chat-top"><button class="icon-btn" id="closeChat"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><div class="avatar" id="activeAvatar">RS</div><div class="person"><strong id="activeName">Rina Saputri</strong><small>online</small></div><button class="icon-btn" id="voiceCall"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 11.2 19a19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7"/></svg></button><button class="icon-btn" id="moreChat"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button></header><div class="messages" id="messages"><div class="day-pill">Hari ini</div></div><form class="composer" id="sendForm"><button type="button" class="icon-btn" id="attach"><svg viewBox="0 0 24 24"><path d="m21.4 11.1-8.9 9a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg></button><input id="messageInput" placeholder="Ketik pesan..." autocomplete="off"><button class="send" type="submit"><svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></button></form></section>
-<div class="login-screen" id="loginScreen"><div class="login-glow"></div><div class="login-brand"><div class="brand-mark">C</div><div><b>CHAT<span>.</span></b><small>YOUR SPACE, YOUR PEOPLE</small></div></div><div class="login-card"><div class="login-kicker">SELAMAT DATANG</div><h1>Mulai terhubung<br><em>dengan dunia.</em></h1><p class="login-desc">Buat profil singkatmu sebelum masuk ke ruang chat.</p><label class="photo-picker" for="avatarFile"><img id="avatarPreview" alt="Pratinjau foto profil" src=""><span id="photoPlaceholder"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><i>+</i></label><input id="avatarFile" type="file" accept="image/*" hidden><label class="field-label" for="loginName">NAMA TAMPILAN</label><input class="login-input" id="loginName" maxlength="24" placeholder="Masukkan nama kamu" autocomplete="name"><div class="login-hint">Nama ini akan terlihat oleh pengguna lain.</div><button class="login-submit" id="enterChat">Masuk ke Chat <span>→</span></button><div class="login-foot">Dengan masuk, kamu membuat identitas profil lokal.</div></div><div class="login-bottom">RAPPSXYZ · CHAT EXPERIENCE</div></div><div class="profile-back" id="profilePanel"><div class="profile-sheet"><button class="profile-close" id="profileClose">×</button><div class="profile-cover"></div><div class="profile-main"><div class="profile-avatar" id="profileAvatar">R</div><h2 id="profileName">Nama Pengguna</h2><div class="profile-id">ID PENGGUNA <strong id="profileId">10000001</strong><button id="copyId" title="Salin ID">⧉</button></div><div class="profile-note">Identitas unik di RAPPSXYZ Chat</div><button class="profile-edit" id="editProfile">Edit profil</button></div></div></div><div class="modal-back" id="modal"><div class="modal"><h3>Mulai chat baru</h3><input id="newName" placeholder="Nama kontak"><button class="primary" id="createContact">Buat percakapan</button></div></div><div class="toast" id="toast"></div>
+<div class="login-screen" id="loginScreen"><div class="login-glow"></div><div class="login-brand"><div class="brand-mark">C</div><div><b>CHAT<span>.</span></b><small>YOUR SPACE, YOUR PEOPLE</small></div></div><form class="login-card" id="authForm"><div class="login-kicker" id="authKicker">LOGIN AKUN</div><h1 id="authHeading">Selamat<br><em>datang kembali.</em></h1><p class="login-desc" id="authDescription">Masuk dengan username dan password akunmu.</p><label class="field-label" for="usernameInput">USERNAME</label><input class="login-input" id="usernameInput" maxlength="24" placeholder="contoh: rappsxyz" autocomplete="username" autocapitalize="none" spellcheck="false" required><label class="field-label auth-password-label" for="passwordInput">PASSWORD</label><input class="login-input" id="passwordInput" type="password" minlength="8" maxlength="72" placeholder="Masukkan password" autocomplete="current-password" required><div id="confirmWrap" hidden><label class="field-label" for="confirmPasswordInput">KONFIRMASI PASSWORD</label><input class="login-input" id="confirmPasswordInput" type="password" minlength="8" maxlength="72" placeholder="Ulangi password" autocomplete="new-password"></div><div class="login-hint" id="authHint">Username 3–24 karakter. Password minimal 8 karakter.</div><button class="login-submit" id="authSubmit" type="submit">Masuk ke Chat <span>→</span></button><div class="auth-switch-line"><span id="authSwitchText">Belum punya akun?</span> <button type="button" id="authSwitch">Daftar sekarang</button></div><div class="login-foot">Akun disimpan dengan aman melalui Supabase Auth.</div></form><div class="login-bottom">RAPPSXYZ · CHAT EXPERIENCE</div></div><div class="profile-back" id="profilePanel"><div class="profile-sheet"><button class="profile-close" id="profileClose">×</button><div class="profile-cover"></div><div class="profile-main"><div class="profile-avatar" id="profileAvatar">R</div><h2 id="profileName">Nama Pengguna</h2><div class="profile-id">ID PENGGUNA <strong id="profileId">10000001</strong><button id="copyId" title="Salin ID">⧉</button></div><div class="profile-note">Identitas unik di RAPPSXYZ Chat</div><button class="profile-edit" id="logoutBtn">Keluar dari akun</button></div></div></div><div class="modal-back" id="modal"><div class="modal"><h3>Mulai chat baru</h3><input id="newName" placeholder="Nama kontak"><button class="primary" id="createContact">Buat percakapan</button></div></div><div class="toast" id="toast"></div>
 </div>
 <script>
 const contacts=[
@@ -193,15 +193,137 @@ $('newChat').onclick=()=>$('modal').classList.add('show');$('modal').onclick=e=>
 $('createContact').onclick=()=>{const n=$('newName').value.trim();if(!n){toast('Masukkan nama kontak dulu');return}const initials=n.split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase();const c={id:Date.now(),name:n,initial:initials,color:'#9b7aff',time:'Baru',message:'Mulai percakapan baru',unread:0,online:false,check:false};contacts.unshift(c);$('newName').value='';$('modal').classList.remove('show');render();openChat(c.id)};
 $('attach').onclick=()=>toast('Lampiran akan tersedia setelah backend dibuat');$('addStory').onclick=()=>toast('Fitur story akan dihubungkan nanti');$('voiceCall').onclick=()=>toast('Panggilan akan tersedia setelah backend dibuat');$('moreChat').onclick=()=>toast('Opsi percakapan');$('globalInfo').onclick=()=>toast('Global Chat — ruang obrolan bersama');$('callInfo').onclick=()=>toast('Riwayat panggilan');
 
-let currentUser=null,avatarData='';
-function applyUser(u){currentUser=u;$('profileName').textContent=u.name;$('profileId').textContent=u.id;$('profileAvatar').textContent=u.avatar?'':u.name.slice(0,1).toUpperCase();$('profileAvatar').style.backgroundImage=u.avatar?'url('+u.avatar+')':'none';$('profileAvatar').style.backgroundColor=u.avatar?'transparent':'#8b5cf6';$('profileOpen').innerHTML=u.avatar?'<img src="'+u.avatar+'" style="width:27px;height:27px;border-radius:50%;object-fit:cover">':'<span style="font-weight:900">'+u.name.slice(0,1).toUpperCase()+'</span>';$('profileOpen').style.borderRadius='50%'}
-function enterWithProfile(){const name=$('loginName').value.trim();if(name.length<2){toast('Nama minimal 2 karakter');$('loginName').focus();return}let next=Number(localStorage.getItem('rappsxyz_chat_next_id')||'10000001');if(!Number.isSafeInteger(next)||next<10000001)next=10000001;const user={name,id:String(next).padStart(8,'0'),avatar:avatarData};localStorage.setItem('rappsxyz_chat_next_id',String(next+1));localStorage.setItem('rappsxyz_chat_user',JSON.stringify(user));applyUser(user);$('loginScreen').classList.add('hidden');toast('Selamat datang, '+name+'!')}
-$('avatarFile').onchange=e=>{const file=e.target.files&&e.target.files[0];if(!file)return;if(!file.type.startsWith('image/')){toast('Pilih file gambar');return}if(file.size>5*1024*1024){toast('Ukuran foto maksimal 5 MB');return}const reader=new FileReader();reader.onload=()=>{avatarData=reader.result;$('avatarPreview').src=avatarData;$('avatarPreview').classList.add('visible');$('photoPlaceholder').style.display='none'};reader.readAsDataURL(file)};
-$('enterChat').onclick=enterWithProfile;$('loginName').addEventListener('keydown',e=>{if(e.key==='Enter')enterWithProfile()});
-$('profileOpen').onclick=()=>$('profilePanel').classList.add('show');$('profileClose').onclick=()=>$('profilePanel').classList.remove('show');$('profilePanel').onclick=e=>{if(e.target===$('profilePanel'))$('profilePanel').classList.remove('show')};
+const SUPABASE_URL='https://dfmnpxedcgkssjqruhml.supabase.co';
+const SUPABASE_KEY='sb_publishable_8yhQTx5SyOR0XxFYz0ueLw_Gy4Egu6j';
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let currentUser=null,authMode='login',globalConversation=null,globalChannel=null,globalLoading=false;
+function applyUser(profile){
+ currentUser={id:profile.id,name:profile.display_name||profile.username,username:profile.username,avatar:profile.avatar_url||''};
+ $('profileName').textContent=currentUser.name;
+ $('profileId').textContent=currentUser.id.slice(0,8).toUpperCase();
+ $('profileAvatar').textContent=currentUser.name.slice(0,1).toUpperCase();
+ $('profileAvatar').style.backgroundImage='none';
+ $('profileAvatar').style.backgroundColor='#8b5cf6';
+ $('profileOpen').innerHTML='<span style="font-weight:900">'+currentUser.name.slice(0,1).toUpperCase()+'</span>';
+ $('profileOpen').style.borderRadius='50%';
+}
+function setAuthMode(mode){
+ authMode=mode;
+ const register=mode==='register';
+ $('authKicker').textContent=register?'BUAT AKUN BARU':'LOGIN AKUN';
+ $('authHeading').innerHTML=register?'Mulai ruang<br><em>ceritamu.</em>':'Selamat<br><em>datang kembali.</em>';
+ $('authDescription').textContent=register?'Buat akun RAPPSXYZ Chat menggunakan username dan password.':'Masuk dengan username dan password akunmu.';
+ $('confirmWrap').hidden=!register;
+ $('confirmPasswordInput').required=register;
+ $('passwordInput').autocomplete=register?'new-password':'current-password';
+ $('authSubmit').innerHTML=(register?'Daftar akun':'Masuk ke Chat')+' <span>→</span>';
+ $('authSwitchText').textContent=register?'Sudah punya akun?':'Belum punya akun?';
+ $('authSwitch').textContent=register?'Login di sini':'Daftar sekarang';
+ $('authHint').textContent=register?'Username 3–24 karakter. Password minimal 8 karakter.':'Username 3–24 karakter. Password minimal 8 karakter.';
+}
+$('authSwitch').onclick=()=>setAuthMode(authMode==='login'?'register':'login');
+$('authForm').onsubmit=async e=>{
+ e.preventDefault();
+ const username=$('usernameInput').value.trim().toLowerCase();
+ const password=$('passwordInput').value;
+ if(!/^[a-z0-9_]{3,24}$/.test(username)){toast('Username 3–24 karakter: huruf, angka, underscore.');return}
+ if(password.length<8){toast('Password minimal 8 karakter.');return}
+ if(authMode==='register'&&password!==$('confirmPasswordInput').value){toast('Konfirmasi password belum cocok.');return}
+ const button=$('authSubmit');button.disabled=true;button.textContent=authMode==='register'?'Membuat akun...':'Memeriksa akun...';
+ try{
+  const {data,error}=await supabaseClient.functions.invoke('username-auth',{body:{action:authMode,username,password}});
+  if(error)throw error;
+  if(data?.error)throw new Error(data.error);
+  if(!data?.session)throw new Error('Sesi belum berhasil dibuat. Coba login.');
+  const {error:sessionError}=await supabaseClient.auth.setSession({access_token:data.session.access_token,refresh_token:data.session.refresh_token});
+  if(sessionError)throw sessionError;
+  applyUser(data.profile);
+  $('loginScreen').classList.add('hidden');
+  $('passwordInput').value='';$('confirmPasswordInput').value='';
+  toast(authMode==='register'?'Akun berhasil dibuat!':'Berhasil masuk. Selamat datang!');
+  await loadGlobalMessages();
+ }catch(err){toast(err.message||'Login gagal. Coba lagi.')}
+ finally{button.disabled=false;setAuthMode(authMode)}
+};
+async function hydrateUser(authUser){
+ if(!authUser||currentUser?.id===authUser.id)return;
+ const {data,error}=await supabaseClient.from('profiles').select('id,username,display_name,avatar_url').eq('id',authUser.id).single();
+ if(error||!data){toast('Profil akun tidak ditemukan. Silakan login ulang.');await supabaseClient.auth.signOut();return}
+ applyUser(data);$('loginScreen').classList.add('hidden');await loadGlobalMessages();
+}
+supabaseClient.auth.onAuthStateChange((_event,session)=>{
+ if(session?.user){Promise.resolve().then(()=>hydrateUser(session.user))}
+ else{currentUser=null;$('loginScreen').classList.remove('hidden');}
+});
+async function initAuth(){
+ const {data,error}=await supabaseClient.auth.getSession();
+ if(error){toast('Gagal memeriksa sesi akun.')}
+ if(data?.session?.user)await hydrateUser(data.session.user);
+ else $('loginScreen').classList.remove('hidden');
+}
+$('logoutBtn').onclick=async()=>{
+ $('profilePanel').classList.remove('show');
+ if(globalChannel){await supabaseClient.removeChannel(globalChannel);globalChannel=null}
+ const {error}=await supabaseClient.auth.signOut();
+ if(error){toast('Gagal keluar: '+error.message);return}
+ currentUser=null;globalConversation=null;$('loginScreen').classList.remove('hidden');$('passwordInput').value='';$('usernameInput').value='';toast('Kamu sudah keluar dari akun.');
+};
+$('profileOpen').onclick=()=>$('profilePanel').classList.add('show');
+$('profileClose').onclick=()=>$('profilePanel').classList.remove('show');
+$('profilePanel').onclick=e=>{if(e.target===$('profilePanel'))$('profilePanel').classList.remove('show')};
 $('copyId').onclick=()=>{if(currentUser){navigator.clipboard?.writeText(currentUser.id).then(()=>toast('ID berhasil disalin')).catch(()=>toast('ID: '+currentUser.id))}};
-$('editProfile').onclick=()=>{if(!currentUser)return;$('profilePanel').classList.remove('show');$('loginName').value=currentUser.name;avatarData=currentUser.avatar||'';$('loginScreen').classList.remove('hidden');$('enterChat').textContent='Simpan perubahan';$('enterChat').onclick=()=>{const n=$('loginName').value.trim();if(n.length<2){toast('Nama minimal 2 karakter');return}currentUser.name=n;currentUser.avatar=avatarData;localStorage.setItem('rappsxyz_chat_user',JSON.stringify(currentUser));applyUser(currentUser);$('loginScreen').classList.add('hidden');$('enterChat').textContent='Masuk ke Chat';$('enterChat').onclick=enterWithProfile;toast('Profil diperbarui')}};
-try{const saved=JSON.parse(localStorage.getItem('rappsxyz_chat_user')||'null');if(saved&&saved.name&&saved.id){applyUser(saved);$('loginScreen').classList.add('hidden');}}catch(e){}
+async function loadGlobalMessages(){
+ if(!currentUser||globalLoading)return;
+ globalLoading=true;
+ try{
+  if(!globalConversation){
+   const {data,error}=await supabaseClient.from('conversations').select('id,type,title').eq('type','global').limit(1).maybeSingle();
+   if(error)throw error;
+   globalConversation=data;
+  }
+  if(!globalConversation){$('globalMessages').innerHTML='<div class="empty"><strong>Global Chat belum tersedia</strong>Ruang chat belum dibuat di database.</div>';return}
+  const {data:rows,error}=await supabaseClient.from('messages').select('id,content,sender_id,created_at').eq('conversation_id',globalConversation.id).order('created_at',{ascending:true}).limit(100);
+  if(error)throw error;
+  const ids=[...new Set((rows||[]).map(row=>row.sender_id))];
+  let profiles={};
+  if(ids.length){
+   const result=await supabaseClient.from('profiles').select('id,username,display_name').in('id',ids);
+   if(result.error)throw result.error;
+   (result.data||[]).forEach(profile=>profiles[profile.id]=profile);
+  }
+  const wrap=$('globalMessages');wrap.innerHTML='';
+  if(!rows?.length){wrap.innerHTML='<div class="empty"><strong>Belum ada pesan</strong>Jadilah yang pertama menyapa semua pengguna.</div>';}
+  (rows||[]).forEach(row=>{
+   const own=row.sender_id===currentUser.id,profile=profiles[row.sender_id]||{};
+   const bubble=document.createElement('article');bubble.className='global-bubble'+(own?' mine':'');
+   const meta=document.createElement('div');meta.className='global-meta';
+   const name=document.createElement('strong');name.textContent=own?'Kamu':(profile.display_name||profile.username||'Pengguna');
+   const time=document.createElement('time');time.textContent=new Date(row.created_at).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+   meta.append(name,time);
+   const body=document.createElement('p');body.textContent=row.content;
+   bubble.append(meta,body);wrap.append(bubble);
+  });
+  wrap.scrollTop=wrap.scrollHeight;
+  if(!globalChannel){
+   globalChannel=supabaseClient.channel('global-chat-'+globalConversation.id)
+    .on('postgres_changes',{event:'INSERT',schema:'public',table:'messages',filter:'conversation_id=eq.'+globalConversation.id},()=>loadGlobalMessages())
+    .subscribe();
+  }
+ }catch(err){$('globalMessages').innerHTML='<div class="empty"><strong>Gagal memuat Global Chat</strong>'+String(err.message||'Periksa koneksi dan izin database.')+'</div>';}
+ finally{globalLoading=false}
+}
+$('globalSendForm').onsubmit=async e=>{
+ e.preventDefault();const content=$('globalInput').value.trim();if(!content)return;
+ if(!currentUser){toast('Login dulu untuk mengirim pesan.');return}
+ if(!globalConversation){await loadGlobalMessages();if(!globalConversation)return}
+ const send=$('globalSendForm').querySelector('button');send.disabled=true;
+ const {error}=await supabaseClient.from('messages').insert({conversation_id:globalConversation.id,sender_id:currentUser.id,content});
+ send.disabled=false;
+ if(error){toast('Pesan gagal dikirim: '+error.message);return}
+ $('globalInput').value='';await loadGlobalMessages();
+};
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.view==='globalView')loadGlobalMessages()}));
+initAuth();
 
 render();
 </script>
