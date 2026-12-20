@@ -168,6 +168,7 @@ body{background:#0c0b12;color:#f2effa}
 .dark .user-result{background:#242130}
 </style>
 <style id="unread-styles">.chat-row.has-unread .chat-name,.chat-row.has-unread .preview{font-weight:800;color:var(--text)}.chat-row .unread-badge{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#8b5cf6;color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center;flex-shrink:0;box-shadow:0 3px 10px #8b5cf644}.chat-row.has-unread .avatar{box-shadow:0 0 0 2px #8b5cf6}.dark .chat-row.has-unread .preview{color:#d7c8ff}</style>
+<style id="push-notification-styles">#enableNotificationsBtn{margin-top:12px;background:linear-gradient(135deg,#8b5cf6,#6d45d8);color:#fff;border:0}.notification-status{font-size:11px;line-height:1.5;color:var(--muted);text-align:center;margin:8px 12px 4px}</style>
 </head>
 <body class="dark">
 <div class="app" id="app">
@@ -187,7 +188,7 @@ body{background:#0c0b12;color:#f2effa}
 <button data-view="callsView" data-title="Panggilan"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 11.2 19a19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.5 2.8a2 2 0 0 1-.6 1.9L7.7 9.7"/></svg></span>Panggilan</button>
 </nav>
 <section class="chat-screen" id="chatScreen"><header class="chat-top"><button class="icon-btn" id="closeChat"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><div class="avatar" id="activeAvatar">RS</div><div class="person"><strong id="activeName">Rina Saputri</strong><small>online</small></div><button class="icon-btn" id="voiceCall"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 11.2 19a19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7"/></svg></button><button class="icon-btn" id="moreChat"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button></header><div class="messages" id="messages"><div class="day-pill">Hari ini</div></div><form class="composer" id="sendForm"><button type="button" class="icon-btn" id="attach"><svg viewBox="0 0 24 24"><path d="m21.4 11.1-8.9 9a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg></button><input id="messageInput" placeholder="Ketik pesan..." autocomplete="off"><button class="send" type="submit"><svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></button></form></section>
-<div class="login-screen" id="loginScreen"><div class="login-glow"></div><div class="login-brand"><div class="brand-mark">C</div><div><b>CHAT<span>.</span></b><small>YOUR SPACE, YOUR PEOPLE</small></div></div><form class="login-card" id="authForm"><div class="login-kicker" id="authKicker">LOGIN AKUN</div><h1 id="authHeading">Selamat<br><em>datang kembali.</em></h1><p class="login-desc" id="authDescription">Masuk dengan username dan password akunmu.</p><label class="field-label" for="usernameInput">USERNAME</label><input class="login-input" id="usernameInput" maxlength="24" placeholder="contoh: rappsxyz" autocomplete="username" autocapitalize="none" spellcheck="false" required><label class="field-label auth-password-label" for="passwordInput">PASSWORD</label><input class="login-input" id="passwordInput" type="password" minlength="8" maxlength="72" placeholder="Masukkan password" autocomplete="current-password" required><div id="confirmWrap" hidden><label class="field-label" for="confirmPasswordInput">KONFIRMASI PASSWORD</label><input class="login-input" id="confirmPasswordInput" type="password" minlength="8" maxlength="72" placeholder="Ulangi password" autocomplete="new-password"></div><div class="login-hint" id="authHint">Username 3–24 karakter. Password minimal 8 karakter.</div><button class="login-submit" id="authSubmit" type="submit">Masuk ke Chat <span>→</span></button><div class="auth-switch-line"><span id="authSwitchText">Belum punya akun?</span> <button type="button" id="authSwitch">Daftar sekarang</button></div><div class="login-foot">Akun disimpan dengan aman melalui Supabase Auth.</div></form><div class="login-bottom">RAPPSXYZ · CHAT EXPERIENCE</div></div><div class="profile-back" id="profilePanel"><div class="profile-sheet"><button class="profile-close" id="profileClose">×</button><div class="profile-cover"></div><div class="profile-main"><div class="profile-avatar" id="profileAvatar">R</div><h2 id="profileName">Nama Pengguna</h2><div class="profile-id">ID PENGGUNA <strong id="profileId">10000001</strong><button id="copyId" title="Salin ID">⧉</button></div><div class="profile-note">Identitas unik di RAPPSXYZ Chat</div><button class="profile-edit" id="logoutBtn">Keluar dari akun</button></div></div></div><div class="modal-back" id="modal"><div class="modal"><h3>Mulai chat baru</h3><p style="margin:-6px 0 14px;color:var(--muted);font-size:12px">Cari pengguna berdasarkan username RAPPSXYZ.</p><input id="newName" placeholder="Cari username, contoh: rappsxyz" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="24"><button class="primary" id="createContact">Cari pengguna</button><div id="userSearchResults" class="user-search-results"></div></div></div><div class="toast" id="toast"></div>
+<div class="login-screen" id="loginScreen"><div class="login-glow"></div><div class="login-brand"><div class="brand-mark">C</div><div><b>CHAT<span>.</span></b><small>YOUR SPACE, YOUR PEOPLE</small></div></div><form class="login-card" id="authForm"><div class="login-kicker" id="authKicker">LOGIN AKUN</div><h1 id="authHeading">Selamat<br><em>datang kembali.</em></h1><p class="login-desc" id="authDescription">Masuk dengan username dan password akunmu.</p><label class="field-label" for="usernameInput">USERNAME</label><input class="login-input" id="usernameInput" maxlength="24" placeholder="contoh: rappsxyz" autocomplete="username" autocapitalize="none" spellcheck="false" required><label class="field-label auth-password-label" for="passwordInput">PASSWORD</label><input class="login-input" id="passwordInput" type="password" minlength="8" maxlength="72" placeholder="Masukkan password" autocomplete="current-password" required><div id="confirmWrap" hidden><label class="field-label" for="confirmPasswordInput">KONFIRMASI PASSWORD</label><input class="login-input" id="confirmPasswordInput" type="password" minlength="8" maxlength="72" placeholder="Ulangi password" autocomplete="new-password"></div><div class="login-hint" id="authHint">Username 3–24 karakter. Password minimal 8 karakter.</div><button class="login-submit" id="authSubmit" type="submit">Masuk ke Chat <span>→</span></button><div class="auth-switch-line"><span id="authSwitchText">Belum punya akun?</span> <button type="button" id="authSwitch">Daftar sekarang</button></div><div class="login-foot">Akun disimpan dengan aman melalui Supabase Auth.</div></form><div class="login-bottom">RAPPSXYZ · CHAT EXPERIENCE</div></div><div class="profile-back" id="profilePanel"><div class="profile-sheet"><button class="profile-close" id="profileClose">×</button><div class="profile-cover"></div><div class="profile-main"><div class="profile-avatar" id="profileAvatar">R</div><h2 id="profileName">Nama Pengguna</h2><div class="profile-id">ID PENGGUNA <strong id="profileId">10000001</strong><button id="copyId" title="Salin ID">⧉</button></div><div class="profile-note">Identitas unik di RAPPSXYZ Chat</div><button class="profile-edit" id="enableNotificationsBtn" type="button">Aktifkan Notifikasi</button><div id="notificationStatus" class="notification-status">Notifikasi pesan bisa aktif di perangkat ini.</div><button class="profile-edit" id="logoutBtn">Keluar dari akun</button></div></div></div><div class="modal-back" id="modal"><div class="modal"><h3>Mulai chat baru</h3><p style="margin:-6px 0 14px;color:var(--muted);font-size:12px">Cari pengguna berdasarkan username RAPPSXYZ.</p><input id="newName" placeholder="Cari username, contoh: rappsxyz" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="24"><button class="primary" id="createContact">Cari pengguna</button><div id="userSearchResults" class="user-search-results"></div></div></div><div class="toast" id="toast"></div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js"></script>
 <script>
@@ -464,6 +465,54 @@ const originalApplyUser=applyUser;
 applyUser=function(profile){originalApplyUser(profile);loadDirectChats();if(inboxChannel)supabaseClient.removeChannel(inboxChannel);inboxChannel=supabaseClient.channel('inbox-unread-'+profile.id).on('postgres_changes',{event:'INSERT',schema:'public',table:'messages'},payload=>{if(payload.new?.sender_id!==profile.id&&payload.new?.conversation_id!==activeConversationId)loadDirectChats()}).subscribe()};
 $('newChat').onclick=()=>{$('newName').value='';$('userSearchResults').replaceChildren();$('modal').classList.add('show');setTimeout(()=>$('newName').focus(),80)};
 $('globalInfo').onclick=()=>toast('Global Chat adalah ruang obrolan bersama semua pengguna yang login.');
+
+
+const PUSH_PUBLIC_KEY='BHMIS1G3_Qw7bY16kLUkOiHykgT_eFx6ORh2YlYYYSFZKFmy23FRQ-s2XKLOBgeAS5EXpGugk1oU_yprSAVlQf4';
+function pushStatus(message){const el=$('notificationStatus');if(el)el.textContent=message}
+function urlBase64ToUint8Array(value){
+ const padding='='.repeat((4-value.length%4)%4);
+ const base64=(value+padding).replace(/-/g,'+').replace(/_/g,'/');
+ const raw=atob(base64);return Uint8Array.from([...raw].map(char=>char.charCodeAt(0)));
+}
+function refreshPushUI(){
+ const button=$('enableNotificationsBtn');if(!button)return;
+ if(!currentUser){button.disabled=true;button.textContent='Login untuk Aktifkan Notifikasi';pushStatus('Masuk ke akun untuk mengaktifkan notifikasi pesan.');return}
+ button.disabled=false;
+ if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window)){
+  button.disabled=true;button.textContent='Notifikasi Tidak Didukung';pushStatus('Browser ini belum mendukung Web Push. Coba Chrome atau browser yang mendukung.');return;
+ }
+ if(Notification.permission==='granted'){button.textContent='Aktifkan / Perbarui Notifikasi';pushStatus('Izin notifikasi sudah diberikan. Tekan tombol untuk mendaftarkan perangkat ini.')}
+ else if(Notification.permission==='denied'){button.textContent='Izin Notifikasi Diblokir';pushStatus('Izin diblokir. Ubah izin notifikasi situs RAPPSXYZ Chat melalui pengaturan browser.')}
+ else{button.textContent='Aktifkan Notifikasi';pushStatus('Izinkan notifikasi agar pesan baru tetap masuk saat web ditutup.')}
+}
+$('enableNotificationsBtn').onclick=async()=>{
+ if(!currentUser){toast('Login terlebih dahulu.');return}
+ const button=$('enableNotificationsBtn');button.disabled=true;button.textContent='Menyiapkan...';
+ try{
+  if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window))throw new Error('Browser tidak mendukung Web Push.');
+  let permission=Notification.permission;
+  if(permission==='default')permission=await Notification.requestPermission();
+  if(permission!=='granted')throw new Error(permission==='denied'?'Izin notifikasi diblokir. Aktifkan lewat pengaturan situs di browser.':'Izin notifikasi belum diberikan.');
+  const registration=await navigator.serviceWorker.register('/sw.js',{scope:'/'});
+  await navigator.serviceWorker.ready;
+  let subscription=await registration.pushManager.getSubscription();
+  if(!subscription)subscription=await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:urlBase64ToUint8Array(PUSH_PUBLIC_KEY)});
+  const {error}=await supabaseClient.from('push_subscriptions').upsert({
+   user_id:currentUser.id,
+   endpoint:subscription.endpoint,
+   subscription:subscription.toJSON(),
+   updated_at:new Date().toISOString()
+  },{onConflict:'user_id,endpoint'});
+  if(error)throw error;
+  pushStatus('Notifikasi aktif di perangkat ini. Pesan baru bisa dikirim meskipun tab ditutup.');
+  toast('Notifikasi berhasil diaktifkan!');
+ }catch(error){
+  pushStatus(error.message||'Notifikasi gagal diaktifkan.');
+  toast(error.message||'Gagal mengaktifkan notifikasi.');
+ }finally{refreshPushUI()}
+};
+const previousApplyUserForPush=applyUser;
+applyUser=function(profile){previousApplyUserForPush(profile);refreshPushUI()};
 
 initAuth();
 
