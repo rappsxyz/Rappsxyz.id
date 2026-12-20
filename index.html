@@ -346,7 +346,7 @@ document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',(
 /* Live private chat + database-backed chat list */
 let directChats=[],activeConversationId=null,activePeer=null,privateChannel=null,directChatsLoading=false;
 function timeLabel(value){return value?new Date(value).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}):''}
-function initialsFor(name){return String(name||'U').trim().split(/\\s+/).slice(0,2).map(part=>part[0]||'').join('').toUpperCase()||'U'}
+function initialsFor(name){return String(name||'U').trim().split(/\s+/).slice(0,2).map(part=>part[0]||'').join('').toUpperCase()||'U'}
 function render(){
  const wrap=$('chatList');if(!wrap)return;wrap.replaceChildren();
  const query=($('search')?.value||'').trim().toLowerCase();
